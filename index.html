@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter using HTML</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+        
+        h1 {
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+        
+        .counter-display {
+            font-size: 18px;
+            margin: 20px 0;
+            padding: 10px;
+        }
+        
+        .buttons-container {
+            margin: 20px 0;
+        }
+        
+        button {
+            padding: 6px 12px;
+            margin: 0 5px;
+            cursor: pointer;
+            border: 1px solid #555;
+            border-radius: 4px;
+            background-color: #333;
+            color: #ffffff;
+        }
+        
+        button:hover {
+            background-color: #444;
+        }
+        
+        .error-message {
+            color: red;
+            margin-top: 10px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Counter using HTML</h1>
+    
+    <div class="counter-display">
+        Your current count is : <span id="counter">1</span>
+    </div>
+    
+    <div class="buttons-container">
+        <button id="decrementBtn">Decrement</button>
+        <button id="incrementBtn">Increment</button>
+        <button id="clearBtn">Clear</button>
+    </div>
+    
+    <div class="error-message" id="errorMessage"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const counterDisplay = document.getElementById('counter');
+            const incrementBtn = document.getElementById('incrementBtn');
+            const decrementBtn = document.getElementById('decrementBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            let count = 1;
+            
+            function updateCounter() {
+                counterDisplay.textContent = count;
+                
+                // Hide clear button if count is 0
+                if (count === 0) {
+                    clearBtn.style.display = 'none';
+                } else {
+                    clearBtn.style.display = 'inline-block';
+                }
+                
+                // Clear error message
+                errorMessage.textContent = '';
+            }
+            
+            incrementBtn.addEventListener('click', function() {
+                count++;
+                updateCounter();
+            });
+            
+            decrementBtn.addEventListener('click', function() {
+                if (count > 0) {
+                    count--;
+                    updateCounter();
+                } else {
+                    errorMessage.textContent = 'Error: Cannot decrement below 0';
+                }
+            });
+            
+            clearBtn.addEventListener('click', function() {
+                count = 0;
+                updateCounter();
+            });
+            
+            // Initialize the counter display
+            updateCounter();
+        });
+    </script>
+</body>
+</html>
